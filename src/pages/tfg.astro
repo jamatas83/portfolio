@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+const servicios = [
+  ['DHCP', 'Asignación de direcciones IP a los equipos cliente'],
+  ['DNS', 'Resolución de nombres de la red local'],
+  ['Proxy web', 'Filtrado y caché de tráfico web'],
+  ['LDAP', 'Directorio de usuarios y equipos (equivalente a Active Directory)'],
+  ['SAMBA', 'Compartición de archivos en red'],
+  ['FTP', 'Transferencia de archivos'],
+  ['LAMP', 'Servidor web con base de datos (Linux, Apache, MySQL/MariaDB, PHP)'],
+  ['Correo electrónico', 'Servidor de correo local con webmail'],
+  ['Mensajería instantánea', 'Servidor ejabberd y cliente Pidgin'],
+  ['Copias de seguridad', 'BackupPC en el servidor y Duplicity/Dejà-Dup en los clientes'],
+  ['Impresión', 'Servidor de impresión CUPS'],
+];
+---
+<Base title="TFG: servidor empresarial GNU/Linux | José Antonio Matas Mateo" description="Trabajo de Fin de Grado: implementación de un servidor empresarial PYME GNU/Linux como alternativa a servidores Windows.">
+<div class="prose">
+  <h1>Trabajo de Fin de Grado</h1>
+  <p class="tag">Grado en Ingeniería Informática · UOC · Área: GNU/Linux</p>
+  <h2>Implementación de un servidor empresarial PYME GNU/Linux como alternativa a servidores Windows</h2>
+  <p class="muted">Entrega: enero de 2024 · Tutor: Joaquin López Sánchez-Montañés · Licencia: CC BY-NC-SA 3.0 ES</p>
+
+  <h2>Contexto y objetivo</h2>
+  <p>El trabajo plantea la renovación de la infraestructura de TI de una PYME tecnológica ficticia (UOCTech) que pasa de un servidor Windows Server 2016 obsoleto a un entorno GNU/Linux, motivado por el aumento del teletrabajo y la mayor demanda de recursos. El objetivo es crear una guía de migración a software libre aplicable a cualquier PYME, reduciendo costes de licencias y mejorando el rendimiento y la seguridad.</p>
+
+  <h2>Metodología</h2>
+  <ul>
+    <li><strong>Virtualización:</strong> servidor y clientes emulados en máquinas virtuales sobre una red local virtual (Proxmox VE como hipervisor, con clones de la máquina base para ahorrar tiempo de despliegue).</li>
+    <li><strong>Servidor:</strong> Ubuntu Server 22.04 LTS, dimensionado para unas 120 conexiones simultáneas.</li>
+    <li><strong>Clientes:</strong> Lubuntu, por su bajo consumo de recursos.</li>
+    <li><strong>Despliegue masivo de clientes:</strong> clonación de disco con Clonezilla.</li>
+  </ul>
+
+  <h2>Servicios implementados</h2>
+  <table>
+    <thead><tr><th>Servicio</th><th>Función</th></tr></thead>
+    <tbody>
+      {servicios.map(([nombre, funcion]) => <tr><td><strong>{nombre}</strong></td><td>{funcion}</td></tr>)}
+    </tbody>
+  </table>
+  <p>Cada servicio incluye una guía paso a paso de instalación y configuración en la memoria, con pruebas de funcionamiento desde los clientes.</p>
+
+  <h2>Conclusiones</h2>
+  <p>No existe impedimento técnico para cubrir en un servidor GNU/Linux todos los servicios que ofrece un servidor Windows empresarial, con ventajas económicas, de rendimiento y de seguridad. El resultado funciona como plantilla de migración de entornos Windows a GNU/Linux, y el proceso aportó experiencia real en administración de sistemas, virtualización y resolución de incidencias.</p>
+
+  <p class="muted">La memoria completa y los anexos (instalación de Proxmox VE, Ubuntu Server, Lubuntu y uso de Clonezilla) están disponibles bajo licencia CC BY-NC-SA 3.0 ES; se pueden publicar en esta web o facilitarse bajo petición.</p>
+</div>
+</Base>
