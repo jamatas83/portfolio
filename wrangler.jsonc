@@ -1,0 +1,14 @@
+{
+  // Configuración de Cloudflare Workers Builds para un sitio estático (Astro).
+  // El build genera ./dist (npm run build) y wrangler lo publica como assets.
+  "name": "jam-portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // Directorio de salida del build de Astro
+    "directory": "./dist",
+    // /tfg/ y /tfg/ son equivalentes (Astro genera index.html por carpeta)
+    "html_handling": "auto-trailing-slash",
+    // Las rutas inexistentes devuelven 404 (sitio multipágina, no SPA)
+    "not_found_handling": "none"
+  }
+}
