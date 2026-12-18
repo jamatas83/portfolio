@@ -35,9 +35,9 @@ El resultado estático se genera en `dist/`.
 
 ## Publicación
 
-Ver [GUIA-PUBLICACION.md](GUIA-PUBLICACION.md): opciones con Cloudflare Pages (recomendada)
-o sirviendo `dist/` desde el homelab vía Cloudflare Tunnel, y cómo enlazar `karnage.es`
-sin tocar los túneles existentes.
+Ver [GUIA-PUBLICACION.md](GUIA-PUBLICACION.md): decisión tomada, se publicará en
+**Cloudflare Pages** (servicio externo); el homelab queda solo para uso personal.
+Incluye cómo enlazar `karnage.es` sin tocar los túneles existentes.
 
 **No se ha publicado nada ni se han modificado DNS o túneles.**
 
