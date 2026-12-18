@@ -26,8 +26,8 @@ const servicios = [
 
   <h2>Metodología</h2>
   <ul>
-    <li><strong>Virtualización:</strong> servidor y clientes emulados en máquinas virtuales sobre una red local virtual (Proxmox VE como hipervisor, con clones de la máquina base para ahorrar tiempo de despliegue).</li>
-    <li><strong>Servidor:</strong> Ubuntu Server 22.04 LTS, dimensionado para unas 120 conexiones simultáneas.</li>
+    <li><strong>Virtualización:</strong> servidor y clientes emulados en máquinas virtuales (Oracle VM VirtualBox) sobre una red local virtual.</li>
+    <li><strong>Servidor:</strong> Ubuntu Server 22.04 LTS, dimensionado para unas 120 conexiones simultáneas. Se valoró Proxmox VE como hipervisor, pero las limitaciones de hardware impidieron implementarlo y el servidor se desplegó directamente sobre Ubuntu Server.</li>
     <li><strong>Clientes:</strong> Lubuntu, por su bajo consumo de recursos.</li>
     <li><strong>Despliegue masivo de clientes:</strong> clonación de disco con Clonezilla.</li>
   </ul>
@@ -44,6 +44,6 @@ const servicios = [
   <h2>Conclusiones</h2>
   <p>No existe impedimento técnico para cubrir en un servidor GNU/Linux todos los servicios que ofrece un servidor Windows empresarial, con ventajas económicas, de rendimiento y de seguridad. El resultado funciona como plantilla de migración de entornos Windows a GNU/Linux, y el proceso aportó experiencia real en administración de sistemas, virtualización y resolución de incidencias.</p>
 
-  <p class="muted">La memoria completa y los anexos (instalación de Proxmox VE, Ubuntu Server, Lubuntu y uso de Clonezilla) están disponibles bajo licencia CC BY-NC-SA 3.0 ES; se pueden publicar en esta web o facilitarse bajo petición.</p>
+  <p class="muted">La memoria completa y los anexos (instalación de Ubuntu Server y Lubuntu, uso de Clonezilla y una guía de Proxmox VE documentada pero no implementada por limitaciones de hardware) están disponibles bajo licencia CC BY-NC-SA 3.0 ES; se pueden publicar en esta web o facilitarse bajo petición.</p>
 </div>
 </Base>
