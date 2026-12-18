@@ -1,27 +1,26 @@
 ---
-title: "Servidor Debian 13 en ZimaBlade"
-description: "Descripción general del homelab Linux."
-status: "Implementado · documentación inicial"
+title: "Mi servidor: Debian 13 en un ZimaBlade"
+description: "Cómo es mi homelab, por qué lo monté así y qué hay corriendo en él."
+status: "Implementado"
 ---
-## Objetivo
+## Por qué este servidor
 
-Disponer de un servidor doméstico para aprender administración Linux y mantener servicios autoalojados.
+Empecé con un mini PC **ZimaBlade** porque quería un servidor doméstico que consumiera poco y que me sirviera para aprender administración Linux de verdad, no sólo leer sobre ello. Le puse **Debian 13**, que es donde me siento más cómodo y donde las herramientas (Docker, Cockpit, cloudflared) se instalan sin dramas.
 
-## Componentes
+## Qué hay en él
 
-- **Hardware:** mini PC ZimaBlade.
-- **Sistema operativo:** Debian 13.
-- **Contenedores:** Docker y Docker Compose.
-- **Administración:** Cockpit y Dockhand.
-- **Servicios:** Nextcloud, Immich, Jellyfin y ecosistema *arr.
-- **Acceso remoto:** Cloudflare Tunnel para servicios seleccionados.
+- **Contenedores:** Docker y Docker Compose, con un stack por servicio (Nextcloud, Immich, Jellyfin y el ecosistema *arr).
+- **Administración:** Cockpit para el anfitrión y Dockhand para los contenedores (tengo una [sección propia](/laboratorio/administracion/) sobre ello).
+- **Acceso remoto:** Cloudflare Tunnel para los servicios que necesito ver fuera de casa, sin abrir puertos.
 
-## Principios de diseño
+## Mis reglas de diseño
 
-1. Nada expuesto directamente a Internet: el acceso remoto pasa por Cloudflare Tunnel con autenticación.
-2. Servicios en contenedores, fáciles de actualizar y de restaurar.
-3. Documentación de cada cambio, sin publicar credenciales ni identificadores privados.
+1. **Nada expuesto directamente a Internet.** El acceso remoto pasa por Cloudflare Tunnel con autenticación. El homelab es mío y para uso personal; lo público en la red pública es, como mucho, lo que realmente necesito.
+2. **Servicios en contenedores**, con los datos persistentes fuera de los contenedores, para poder actualizar y restaurar sin dolor.
+3. **Documentar cada cambio**, y no publicar nunca credenciales, tokens ni IPs privadas en esta web.
 
-## Próximos pasos de documentación
+## Pendientes que tengo apuntados
 
-Añadir diagrama de arquitectura saneado, inventario completo de servicios y procedimientos de mantenimiento y recuperación.
+- Automatizar las copias de seguridad de Nextcloud e Immich (hoy las hago a mano).
+- Un diagrama de la arquitectura, saneado, para entenderlo mejor yo y explicarlo a otros.
+- Procedimientos de recuperación escritos antes de que hagan falta, no después.

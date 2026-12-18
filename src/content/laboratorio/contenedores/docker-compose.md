@@ -1,31 +1,27 @@
 ---
-title: "Docker Compose: organización del homelab"
-description: "Inventario de servicios y notas de despliegue y mantenimiento de contenedores."
-status: "Implementado · documentación inicial"
+title: "Mis contenedores: Docker Compose en el homelab"
+description: "Qué servicios tengo montados, cómo los organizo y cómo los mantengo."
+status: "Implementado"
 ---
-## Contexto
+## Cómo los organizo
 
-Utilizo **Docker Compose** para administrar los contenedores del homelab, **Dockhand** como interfaz de gestión de stacks y **Cockpit** como panel de administración del servidor.
+Todos mis servicios corren en contenedores administrados con **Docker Compose**: un fichero por stack, con los volúmenes de datos fuera de los contenedores para poder actualizar o restaurar sin perder nada. El día a día lo llevo desde **Dockhand** (gestión de stacks) y **Cockpit** (el anfitrión); [aquí](/laboratorio/administracion/) cuento cómo las uso.
 
-## Inventario de servicios
+## Lo que tengo montado
 
-| Servicio | Función |
-| --- | --- |
-| Nextcloud | Sincronización de archivos entre equipos y móvil |
-| Immich | Autogestión de fotos |
-| Jellyfin | Servidor multimedia |
-| Jellyseerr | Solicitud de contenido sobre Jellyfin |
-| Sonarr / Radarr / Bazarr | Gestión de series, películas y subtítulos |
-| Prowlarr | Gestión centralizada de indexadores |
-| qBittorrent | Cliente de descarga |
-| Cockpit / Dockhand | Administración del servidor y de los stacks |
+| Stack | Servicios | Para qué lo uso |
+| --- | --- | --- |
+| media | Jellyfin, Jellyseerr, Sonarr, Radarr, Bazarr, Prowlarr, qBittorrent | Mi servidor multimedia y su cadena de gestión de contenido |
+| immich | Immich (server, machine-learning, postgres, redis) | Autogestión de mis fotos |
+| nextcloud | Nextcloud + PostgreSQL | Sincronización de archivos entre mis equipos y el móvil |
+| cloudflared | cloudflared | El túnel de acceso remoto |
+| dockhand | Dockhand | Gestión de los propios contenedores |
+| flaresolverr | FlareSolverr | Lo usa la cadena de media para algunos indexadores |
 
-El acceso remoto a los servicios seleccionados se hace mediante Cloudflare Tunnel (ver la sección de redes), sin publicar puertos en el router.
+El acceso remoto a los servicios seleccionados pasa por Cloudflare Tunnel (ver la sección de redes); no publico puertos en el router.
 
-## Notas de operación
+## Cómo los mantengo
 
-- Un stack por archivo Compose, con volúmenes persistentes fuera de los contenedores.
-- Actualizaciones manuales y revisadas: `docker compose pull` + `up -d` tras comprobar cambios.
-- Copias de seguridad de las configuraciones y de los datos de Nextcloud e Immich (pendiente de automatizar, ver roadmap).
-
-> **Nota de privacidad:** en esta página no se publican credenciales, tokens, IP privadas ni rutas internas reales.
+- **Actualizaciones manuales y revisadas:** Dockhand me avisa de las imágenes con update disponible, pero antes de aplicarlas echo un vistazo a los cambios. `docker compose pull` + `up -d` cuando toca.
+- **Copias de seguridad:** las configuraciones y los datos de Nextcloud e Immich los respaldo a mano; automatizarlo es de mis pendientes (ver roadmap).
+- **Principio de privacidad:** aquí no publico credenciales, tokens, IPs privadas ni rutas internas reales.

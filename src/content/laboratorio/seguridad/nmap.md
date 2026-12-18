@@ -1,29 +1,22 @@
 ---
-title: "Nmap: fundamentos de descubrimiento y enumeración"
-description: "Notas personales de estudio sobre Nmap y seguridad de redes."
+title: "Nmap: lo que estoy aprendiendo"
+description: "Mis apuntes de estudio sobre Nmap y seguridad de redes, en evolución."
 status: "Apuntes · borrador"
 ---
-## Propósito
+## De qué va esta página
 
-Recopilar conceptos propios de estudio de Nmap, redes y evaluación de superficies de exposición. Esta página es un borrador que ampliaré con pruebas en mi laboratorio.
+Vengo del desarrollo y la QA, y desde que empecé con la ciberseguridad me enganchó entender qué ve un atacante cuando escanea una red. Esta página son mis apuntes de Nmap y de evaluación de superficies de exposición, que iré ampliando con pruebas en mi laboratorio.
 
-## Conceptos
+## Lo que estoy trabajando
 
-- Descubrimiento de equipos y servicios.
-- Puertos TCP y UDP.
-- Interpretación de resultados y falsos positivos.
-- Documentación de hallazgos y recomendaciones de hardening.
+- Descubrimiento de equipos y servicios, y la diferencia entre puertos TCP y UDP.
+- Interpretar resultados sin caerse en falsos positivos.
+- Documentar hallazgos y recomendaciones de hardening, que es donde al final está el valor.
 
-## Ejemplo en un entorno autorizado
+## Mi regla
 
-Para consultar la ayuda local de la herramienta:
+Todo lo que pruebo, sólo sobre **sistemas míos o con autorización explícita**. Escanear a terceros por curiosidad no es aprender seguridad, es meterse en un problema.
 
-```bash
-nmap --help
-```
+## Próximo paso
 
-Las pruebas de reconocimiento deben realizarse únicamente sobre sistemas propios o con autorización explícita.
-
-## Próximas ampliaciones
-
-Añadir ejemplos de escaneo sobre máquinas de laboratorio, interpretación de resultados y recomendaciones de reducción de superficie de ataque.
+Montar máquinas de laboratorio y publicar ahí ejemplos reales de escaneo con mi interpretación de los resultados.
