@@ -50,6 +50,6 @@ al túnel existente), pero **no hay que abrir nada nuevo en el homelab para la w
 
 - [x] Datos de contacto reales (correo, LinkedIn, Credly).
 - [x] CV en PDF enlazado desde portada, sobre mí y contacto.
-- [ ] Revisar que no haya IP privadas, tokens ni UUID de túneles en el contenido.
-- [ ] Decidir si se publica el teléfono (ahora no está en la web, solo en el CV).
+- [x] Revisar que no haya IP privadas, tokens ni UUID de túneles en el contenido.
+- [x] Decidir si se publica el teléfono (ahora no está en la web, solo en el CV).
 - [ ] Opcional: sustituir la fuente Google Fonts por Montserrat local para quitar la dependencia externa.
