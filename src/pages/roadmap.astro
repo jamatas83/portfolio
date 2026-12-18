@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+const items=[['En investigación','Copias de seguridad automatizadas','Evaluar Restic/BorgBackup y pruebas de restauración.'],['Idea','Monitorización de seguridad','Estudiar Wazuh y alternativas en el homelab.'],['Planificado','Documentación del homelab','Diagramas, procedimientos y configuraciones saneadas.'],['Idea','Automatización de infraestructura','Evaluar Ansible y scripts de mantenimiento.']];
+---
+<Base title="Roadmap | José Antonio Matas Mateo"><div class="prose"><h1>Roadmap del laboratorio</h1><p>Ideas y mejoras previstas. Estos elementos no deben interpretarse como implementaciones realizadas.</p><div class="grid">{items.map(([status,name,desc])=><article class="card"><div class="tag">{status}</div><h3>{name}</h3><p>{desc}</p></article>)}</div></div></Base>

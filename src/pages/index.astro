@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base>
+<div class="hero">
+  <div class="eyebrow">Ingeniería informática · Sistemas · Seguridad</div>
+  <h1>Hola, soy José Antonio.<br/><span style="color:var(--accent)">Construyo, administro y documento sistemas.</span></h1>
+  <p class="muted">Ingeniero Informático por la UOC, certificado eJPT, con más de 10 años de experiencia en entornos regulados (GMP) y experiencia reciente en validación CSV/QA. Me interesan Linux, las infraestructuras IT, las redes y la ciberseguridad. Aquí comparto mis proyectos y la evolución de mi laboratorio personal.</p>
+  <div class="actions">
+    <a class="btn primary" href="/proyectos/">Explorar proyectos ↗</a>
+    <a class="btn" href="/laboratorio/">Mi laboratorio →</a>
+    <a class="btn" href="/CV_Jose_Antonio_Matas_Sistemas_Ciberseguridad.pdf" rel="noopener">Descargar CV ↓</a>
+    <a class="btn" href="/contacto/">Contactar</a>
+  </div>
+</div>
+<section>
+  <h2>Proyectos destacados</h2>
+  <div class="grid">
+    <article class="card">
+      <div class="tag">Linux · Docker</div>
+      <h3>Homelab Debian 13</h3>
+      <p>ZimaBlade, Docker Compose, Dockhand, Cockpit, Nextcloud, Immich, ecosistema *arr y Cloudflare Tunnel.</p>
+      <a href="/laboratorio/">Explorar documentación →</a>
+    </article>
+    <article class="card">
+      <div class="tag">Ciberseguridad · Redes</div>
+      <h3>Seguridad y hardening</h3>
+      <p>Apuntes propios de Nmap, cortafuegos Linux y prácticas en entornos autorizados.</p>
+      <a href="/laboratorio/seguridad/nmap/">Ver notas iniciales →</a>
+    </article>
+    <article class="card">
+      <div class="tag">IA local · Automatización</div>
+      <h3>Herramientas personales</h3>
+      <p>Laboratorio de LLM locales y Transcriptor, app PySide6 + faster-whisper para transcripción de vídeo.</p>
+      <a href="/proyectos/">Ver proyectos →</a>
+    </article>
+  </div>
+</section>
+</Base>

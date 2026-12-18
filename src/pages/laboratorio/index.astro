@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+const entries=[
+  {href:'/laboratorio/infraestructura/debian/',name:'Infraestructura: Debian 13 en ZimaBlade',desc:'Servidor, arquitectura y servicios del homelab.'},
+  {href:'/laboratorio/contenedores/docker-compose/',name:'Contenedores: Docker Compose',desc:'Inventario de servicios y gestión con Dockhand y Cockpit.'},
+  {href:'/laboratorio/redes/cloudflare-tunnel/',name:'Redes: Cloudflare Tunnel',desc:'Acceso remoto seguro sin abrir puertos.'},
+  {href:'/laboratorio/seguridad/nmap/',name:'Seguridad: Nmap',desc:'Notas introductorias para laboratorios autorizados.'},
+];
+---
+<Base title="Laboratorio técnico | José Antonio Matas Mateo">
+<div class="prose">
+  <h1>Laboratorio técnico</h1>
+  <p>Documentación en evolución. Se distingue entre configuraciones implementadas, notas de estudio y mejoras planificadas.</p>
+  <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    {entries.map(e=><article class="card"><h3>{e.name}</h3><p>{e.desc}</p><a href={e.href}>Abrir documentación →</a></article>)}
+  </div>
+  <p><a href="/roadmap/">Consultar roadmap →</a></p>
+</div>
+</Base>

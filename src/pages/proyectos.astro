@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+const projects = [
+  {
+    tag: 'Linux · Docker · Redes',
+    name: 'Homelab Linux y servicios autoalojados',
+    desc: 'Servidor Debian en mini PC ZimaBlade: despliegue y administración de servicios con Docker Compose, Dockhand y Cockpit. Incluye Nextcloud (sincronización entre equipos y móvil), Immich, el ecosistema *arr con Jellyfin y acceso remoto selectivo mediante Cloudflare Tunnel.',
+    href: '/laboratorio/',
+    link: 'Documentación del laboratorio →',
+  },
+  {
+    tag: 'IA local · Python',
+    name: 'Laboratorio de IA local',
+    desc: 'Ejecución y experimentación con modelos de lenguaje locales (llama.cpp, LM Studio). Desarrollo en Python de Transcriptor, una aplicación GUI (PySide6 + faster-whisper) para transcribir vídeo a texto, y de una herramienta de extracción de audio.',
+    href: '/sobre-mi/',
+    link: 'Más perfil técnico →',
+  },
+  {
+    tag: 'Seguridad · Redes',
+    name: 'Notas de seguridad ofensiva y defensiva',
+    desc: 'Apuntes propios de Nmap, cortafuegos Linux (iptables, UFW) y evaluación de superficies de exposición, en línea con la certificación eJPT. Las prácticas se limitan a sistemas propios o autorizados.',
+    href: '/laboratorio/seguridad/nmap/',
+    link: 'Ver notas de Nmap →',
+  },
+  {
+    tag: 'Trabajo de fin de grado',
+    name: 'TFG: servidor Ubuntu Server',
+    desc: 'Implementación de un servidor Ubuntu Server con instalación y configuración de varios servicios, como trabajo de fin de grado en la UOC.',
+    href: '/sobre-mi/',
+    link: 'Ver formación →',
+  },
+];
+---
+<Base title="Proyectos | José Antonio Matas Mateo">
+<div class="prose">
+  <h1>Proyectos</h1>
+  <p>Una selección de proyectos personales. La documentación se ampliará a medida que realice nuevas pruebas e implementaciones.</p>
+  <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    {projects.map(p => (
+      <article class="card">
+        <div class="tag">{p.tag}</div>
+        <h3>{p.name}</h3>
+        <p>{p.desc}</p>
+        <a href={p.href}>{p.link}</a>
+      </article>
+    ))}
+  </div>
+</div>
+</Base>

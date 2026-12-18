@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+const skills = [
+  ['Sistemas operativos', 'Windows 7/10/11, Windows Server 2022, Debian, Ubuntu, Linux Mint'],
+  ['Administración y virtualización', 'Docker, Docker Compose, Cockpit, Dockhand, Proxmox VE, VirtualBox, VMware'],
+  ['Redes y seguridad', 'TCP/IP, iptables, UFW, Cloudflare Tunnel, Nmap, Metasploit, BurpSuite, OWASP ZAP'],
+  ['Validación y calidad (CSV/QA)', 'Protocolos e informes de validación, pruebas funcionales, GMP, trazabilidad e integridad de datos, SAP, eBPMS'],
+  ['Programación', 'Python, Java, VSCode, JetBrains, Eclipse'],
+  ['Ofimática', 'Office 365, LibreOffice, OnlyOffice, Excel avanzado'],
+];
+const experience = [
+  ['B. Braun Medical — Rubí', 'Asignación en Quality Assurance: validación CSV de hojas de cálculo Excel', 'Sept 2026 – Actualidad', 'Elaboración de protocolos de validación, ejecución de pruebas funcionales (fórmulas, cálculos y resultados), registro de incidencias, evidencias con trazabilidad e informes de validación.'],
+  ['B. Braun Medical — Rubí', 'Operario maquinista acondicionado — Producción', 'Mar 2015 – Actualidad', 'Acondicionamiento secundario de medicación por fluidoterapia, cumplimentación de documentación de lotes conforme a GMP (eBPMS, SAP) y QA del proceso.'],
+  ['FUAB — Bellaterra', 'Docente — Redes y Seguridad Informática (ASIR + Ciberseguridad)', 'Sept 2025 – Dic 2025', 'Docencia remunerada de conectividad, configuración de redes, filtrado de tráfico y cortafuegos Linux (iptables, UFW).'],
+  ['INS Nicolau Copèrnic — Terrassa', 'Docente — CFGM Sistemas Microinformáticos y Redes', 'Oct 2024 – Dic 2024', 'Programación con Python y teoría y programación de microcontroladores ESP32 con MicroPython.'],
+  ['Saturdays.ai — Remoto', 'Python developer', 'Mar 2023 – Jun 2023', 'Corrección de código y bugfixing.'],
+];
+const education = [
+  ['Universitat Oberta de Catalunya', 'Ingeniería Informática (itinerario Tecnologías de la Información)', 'Febrero 2024'],
+  ['INS La Romànica — Barberà del Vallès', 'CFGS Fabricación de productos farmacéuticos y afines', 'Septiembre 2015'],
+];
+const certs = [
+  ['eJPT — Junior Penetration Tester', 'INE Security · Octubre 2024', 'Metodologías de evaluación, auditoría de equipos y redes, pentesting de redes y aplicaciones web.'],
+  ['CEH (80 h)', 'Nascor Formación · Abril – Julio 2024', 'Introducción al hacking y reconocimiento, hacking de sistemas, evasión y hacking sobre aplicaciones, hacking a redes inalámbricas.'],
+  ['Implantación y Gestión de la Ciberseguridad (136 h)', 'TecnoCampus (UPF) · Mayo – Julio 2025', 'Protección y detección de ataques, control de acceso, gestión de procesos de recuperación y planes de operación de sistemas de gestión de la ciberseguridad.'],
+];
+---
+<Base title="Sobre mí | José Antonio Matas Mateo">
+<div class="prose">
+  <h1>Sobre mí</h1>
+  <p>Ingeniero Informático por la Universitat Oberta de Catalunya, certificado eJPT, con más de 10 años de experiencia en entornos productivos regulados (GMP) de la industria farmacéutica. Experiencia reciente en validación de sistemas informatizados (CSV) en el departamento de Quality Assurance de B. Braun: elaboración de protocolos, ejecución de pruebas funcionales y documentación de evidencias e informes.</p>
+  <p>Docencia remunerada en redes y seguridad informática y proyectos personales de administración de sistemas Linux, Docker y redes. Busco oportunidades en sistemas, infraestructura IT o ciberseguridad, así como en validación y calidad de sistemas informatizados.</p>
+
+  <h2>Competencias técnicas</h2>
+  <ul>
+    {skills.map(([area, detail]) => <li><strong>{area}:</strong> {detail}</li>)}
+  </ul>
+
+  <h2>Experiencia</h2>
+  {experience.map(([org, role, dates, desc]) => (
+    <article class="card" style="margin-bottom:14px">
+      <div class="tag">{dates}</div>
+      <h3>{role}</h3>
+      <p><strong>{org}</strong></p>
+      <p>{desc}</p>
+    </article>
+  ))}
+
+  <h2>Formación</h2>
+  <ul>
+    {education.map(([org, degree, dates]) => <li><strong>{org}</strong> — {degree} <span class="muted">({dates})</span></li>)}
+  </ul>
+
+  <h2>Certificaciones</h2>
+  {certs.map(([name, org, desc]) => (
+    <article class="card" style="margin-bottom:14px">
+      <h3>{name}</h3>
+      <p class="muted">{org}</p>
+      <p>{desc}</p>
+    </article>
+  ))}
+  <p>Portfolio completo de insignias en <a href="https://www.credly.com/users/jose-antonio-matas-mateo#badge-portfolio" rel="noopener" target="_blank">Credly</a>.</p>
+
+  <h2>Idiomas</h2>
+  <p>Castellano: nativo · Catalán: nativo (certificado C1) · Inglés: B2</p>
+
+  <p><a class="btn primary" href="/CV_Jose_Antonio_Matas_Sistemas_Ciberseguridad.pdf" rel="noopener">Descargar CV (PDF) ↓</a></p>
+</div>
+</Base>
