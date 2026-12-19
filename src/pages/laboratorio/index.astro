@@ -1,20 +1,36 @@
 ---
 import Base from '../../layouts/Base.astro';
-const entries=[
-  {href:'/laboratorio/infraestructura/debian/',name:'Infraestructura: Debian 13 en ZimaBlade',desc:'Servidor, arquitectura y servicios del homelab.'},
-  {href:'/laboratorio/contenedores/docker-compose/',name:'Contenedores: Docker Compose',desc:'Inventario de servicios y gestión con Dockhand y Cockpit.'},
-  {href:'/laboratorio/administracion/',name:'Administración: Cockpit y Dockhand',desc:'Cómo monitorizo el servidor y gestiono los contenedores del día a día.'},
-  {href:'/laboratorio/redes/cloudflare-tunnel/',name:'Redes: Cloudflare Tunnel',desc:'Acceso remoto seguro sin abrir puertos.'},
-  {href:'/laboratorio/seguridad/nmap/',name:'Seguridad: Nmap',desc:'Notas introductorias para laboratorios autorizados.'},
+const categories=[
+  {name:'Infraestructura',docs:[
+    {href:'/laboratorio/infraestructura/debian/',name:'Debian 13 en ZimaBlade',desc:'Servidor, arquitectura y servicios del homelab.'},
+  ]},
+  {name:'Contenedores',docs:[
+    {href:'/laboratorio/contenedores/docker-compose/',name:'Docker Compose',desc:'Inventario de servicios y gestión con Dockhand y Cockpit.'},
+  ]},
+  {name:'Administración',docs:[
+    {href:'/laboratorio/administracion/',name:'Cockpit y Dockhand',desc:'Cómo monitorizo el servidor y gestiono los contenedores del día a día.'},
+  ]},
+  {name:'Redes',docs:[
+    {href:'/laboratorio/redes/cloudflare-tunnel/',name:'Cloudflare Tunnel',desc:'Acceso remoto seguro sin abrir puertos.'},
+  ]},
+  {name:'Seguridad',note:'Sección en crecimiento: además de Nmap, añadiré apuntes de cortafuegos, hardening y otras herramientas.',docs:[
+    {href:'/laboratorio/seguridad/nmap/',name:'Nmap',desc:'Parámetros y escaneo: mis apuntes de la preparación de la eJPT.'},
+  ]},
 ];
 ---
 <Base title="Laboratorio técnico | José Antonio Matas Mateo">
 <div class="prose">
   <h1>Laboratorio técnico</h1>
-  <p>Documentación en evolución. Se distingue entre configuraciones implementadas, notas de estudio y mejoras planificadas.</p>
-  <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-    {entries.map(e=><article class="card"><h3>{e.name}</h3><p>{e.desc}</p><a href={e.href}>Abrir documentación →</a></article>)}
-  </div>
+  <p>Documentación en evolución, organizada por secciones. Se distingue entre configuraciones implementadas, notas de estudio y mejoras planificadas.</p>
+  {categories.map(c=>(
+    <section>
+      <h2>{c.name}</h2>
+      {c.note && <p class="muted">{c.note}</p>}
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        {c.docs.map(d=><article class="card"><h3>{d.name}</h3><p>{d.desc}</p><a href={d.href}>Abrir documentación →</a></article>)}
+      </div>
+    </section>
+  ))}
   <p><a href="/roadmap/">Consultar roadmap →</a></p>
 </div>
 </Base>
